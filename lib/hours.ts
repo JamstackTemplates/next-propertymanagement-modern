@@ -23,10 +23,44 @@ export function validateHours(hours: readonly OpeningHours[]): void {
   }
   if (hours.length !== 7) throw new Error('hours: expected seven weekdays');
 }
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid opening hours: ${entry.trim()}`);
+    const [, start, end, opens, closes] = match;
+    const first = days.indexOf(start);
+    const last = days.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry.trim()}`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`Opening hours repeat ${hours[day].day}`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
+export function summarizeHours(hours: readonly OpeningHours[]): string {
+  const groups: { first: Day; last: Day; label: string }[] = [];
+  for (const { day, opens, closes } of hours) {
+    const label = opens && closes ? `${opens}–${closes}` : 'closed';
+    const last = groups.at(-1);
+    if (last?.label === label) last.last = day;
+    else groups.push({ first: day, last: day, label });
+  }
+  return groups.map(({ first, last, label }) => {
+    const day = first === last ? first.slice(0, 3) : `${first.slice(0, 3)}–${last.slice(0, 3)}`;
+    return `${day} ${label}`;
+  }).join(' · ');
+}
+
 /** Browser callers supply the clock; build/static views never compute current availability. */
 export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date()): string {
   const fallback = 'See opening hours';
-  if (!timeZone) return fallback;
+  if (!timeZone || !hours.length) return fallback;
   validateHours(hours);
   let parts: Intl.DateTimeFormatPart[];
   try {

@@ -8,27 +8,26 @@ import { ThemeScript } from 'jamstacks/server';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
 import { business } from '../content/business';
-import { getHeadlineManagementPercent } from '../content/fees';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
-const headlinePct = getHeadlineManagementPercent();
-const defaultDescription = `Alder Key manages and leases rental homes across Portland for a clear ${headlinePct}% of collected rent. See every fee, request a free rental appraisal, or report a repair.`;
+const defaultDescription = site.description || business.introduction;
+const socialImage = site.url ? `${site.url}/og.png` : undefined;
 
 export const metadata: Metadata = {
-  title: { default: business.name, template: `%s — ${business.name}` },
+  title: { default: site.name, template: `%s — ${site.name}` },
   description: defaultDescription,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
   openGraph: {
     type: 'website',
-    siteName: business.name,
-    title: business.name,
+    siteName: site.name,
+    title: site.name,
     description: defaultDescription,
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: `${business.name} — Rentals managed for ${headlinePct}% of collected rent in Portland` }],
+    images: socialImage ? [{ url: socialImage, width: 1200, height: 630, alt: 'Contemporary residential apartment building' }] : undefined,
   },
   twitter: {
-    card: 'summary_large_image',
-    images: ['/og.png'],
+    card: socialImage ? 'summary_large_image' : 'summary',
+    images: socialImage ? [socialImage] : undefined,
   },
 };
 

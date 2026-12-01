@@ -10,7 +10,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Rental appraisal',
   description:
-    'Request a free Portland rental appraisal from Alder Key: market rent estimate, three comparable lets, make-ready notes and leasing timeline.',
+    'Request a free rental appraisal: market rent estimate, three comparable lets, make-ready notes and leasing timeline.',
   alternates: { canonical: absoluteUrl('/appraisal/') },
 };
 
@@ -18,7 +18,7 @@ const INCLUDED_ITEMS = [
   {
     code: 'A1',
     title: 'Estimated monthly rent range',
-    detail: 'A realistic low-to-high range grounded in current Portland demand, not a headline number designed to win your signature.',
+    detail: 'A realistic low-to-high range grounded in local demand, not a headline number designed to win your signature.',
   },
   {
     code: 'A2',
@@ -64,7 +64,7 @@ export default function AppraisalPage() {
         art={<AppraisalSheetArt className="w-full max-w-xs md:max-w-sm" />}
       >
         <p>
-          A free, on-site Portland rental appraisal before you commit to anything. An appraisal is a
+          A free, on-site rental appraisal before you commit to anything. An appraisal is a
           market rent estimate — not a guarantee of rent or a formal property valuation.
         </p>
       </PageHead>

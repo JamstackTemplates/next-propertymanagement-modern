@@ -14,18 +14,18 @@ npm run dev
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Home: headline fee, landlord/tenant door split, letterbox plan bank, 8-step leasing route, Portland neighbourhood directory, example owner statement and `RealEstateAgent` JSON-LD |
+| `/` | Home: headline fee, landlord/tenant door split, letterbox plan bank, 8-step leasing route, service-area directory, example owner statement and `RealEstateAgent` JSON-LD |
 | `/fees/` | Full letterbox plan comparison, itemised USD fee ledger, interactive rent estimator, "Never on your bill" list and 8-door leasing corridor |
 | `/appraisal/` | Free rental appraisal overview, three-step process, example appraisal sheet and message checklist |
 | `/tenants/` | Gas/fire safety notice, three maintenance triage door hangers, email checklist, rent/lease FAQ, moving-out checklist and office hours |
-| `/contact/` | Office details, Google Map, live `OpenBadge` in `America/Los_Angeles`, hosted Jamstacks enquiry form (or email fallback) and tenant repair redirect panel |
+| `/contact/` | Office details, Google Map, live office status in the configured time zone, hosted Jamstacks enquiry form (or email fallback) and tenant repair redirect panel |
 | `/404.html` | Static 404 page ("Unit 404 isn't on this floor.") |
 
 ## Make it yours (file ownership)
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Business name, office address, emails (`hello@` and `maintenance@`), phones (office and 24/7 emergency), office hours, Equal Housing statement and Contact guidance |
+| `content/business.ts` | Homepage headline and introduction, service area, address, office hours, public contacts and Contact guidance |
 | `content/plans.ts` | Management plans (`lease-up`, `full-management`, `small-building`), letterbox numbers, inclusions and `headlineFee` references |
 | `content/fees.ts` | Itemised USD fee schedule, estimator maths and example owner statement. Editing Full Management's percentage here automatically updates the Home fee plate, letterbox door, fee ledger, estimator and example statement |
 | `content/leasing-steps.ts` | Eight ordered leasing steps and which plans cover each step |
@@ -36,16 +36,17 @@ npm run dev
 | `app/tailwind.input.css` | Light ("concrete by day") and dark ("lobby after hours") colour tokens, textures, letterbox/accordion styles and print rules |
 | `components/hero-image.tsx`, `public/hero-light.webp`, `public/hero-dark.webp` | Home page hero rendering; the light/dark pair follows the theme toggle and only the active one downloads |
 | `components/art.tsx`, `components/icons.tsx` | Inline architectural SVG artwork and 24px line icons |
-| `lib/structured-data.ts` | `RealEstateAgent` JSON-LD derived from `content/business.ts`, `content/fees.ts` and `content/neighbourhoods.ts` |
+| `lib/structured-data.ts` | `RealEstateAgent` JSON-LD derived from site configuration, office details and service area |
 | `app/sitemap.ts` | Public routes (`/`, `/fees/`, `/appraisal/`, `/tenants/`, `/contact/`) |
 
 ### Common owner edits
 
 - **Replace the hero image**: swap `public/hero-light.webp` and `public/hero-dark.webp` for a matching pair (same composition, ~4:3, backgrounds close to `#E7E9E4` light and `#121816` dark). Edges are feathered into the page background by `.hero-art` in `app/tailwind.input.css`.
-- **Change the Full Management fee (e.g. 8% → 9%)**: edit `management-fee.amounts['full-management'].value` in `content/fees.ts` (and update the static description in `site.config.json` and `public/og.png` if desired).
+- **Change the Full Management fee (e.g. 8% → 9%)**: edit `management-fee.amounts['full-management'].value` in `content/fees.ts`.
 - **Open or pause a neighbourhood**: flip `intake` between `'open'` and `'waitlist'` in `content/neighbourhoods.ts`.
 - **Update page copy**: edit JSX children directly inside `app/page.tsx`, `app/fees/page.tsx`, `app/appraisal/page.tsx`, `app/tenants/page.tsx` or `app/contact/page.tsx`.
-- **Rename the business**: update `business.name` in `content/business.ts` and `name` in `site.config.json`.
+- **Rename the business**: update `name` in `site.config.json`.
+- **Use the portal setup form** to fill in your company and office details. Changing the service area or address removes the Portland neighbourhood directory. If a repair channel is blank, tenants are directed to the contacts in their lease or move-in packet. See [Website setup](jamstacks/README.md#website-setup) for contract maintenance.
 
 ## Fonts and licences
 

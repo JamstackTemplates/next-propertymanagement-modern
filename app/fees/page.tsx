@@ -1,3 +1,4 @@
+import { site } from '../../lib/site';
 import type { Metadata } from 'next';
 import { FloorPlanDivider } from '../../components/art';
 import { FeeEstimator } from '../../components/fee-estimator';
@@ -37,7 +38,7 @@ export default function FeesPage() {
       >
         <p>
           Compare our three management plans, test your expected monthly rent on the intercom
-          estimator, and see what will never appear on an Alder Key bill. Your written management
+          estimator, and see what will never appear on your bill. Your written management
           agreement sets the final fee terms.
         </p>
       </PageHead>
@@ -173,7 +174,7 @@ export default function FeesPage() {
             <div className="border-[1.5px] border-ink bg-surface p-6 shadow-[6px_6px_0_var(--surface-2)] sm:p-8">
               <div className="perforated-top -mx-6 -mt-2 mb-4 flex items-center justify-between px-6 pt-3 sm:-mx-8 sm:px-8">
                 <span className="font-mono text-xs tracking-widest text-muted uppercase">
-                  ALDER KEY · VOIDED CHARGES
+                  {site.name} · VOIDED CHARGES
                 </span>
                 <span className="font-mono text-xs font-bold text-leaf">$0.00</span>
               </div>
@@ -252,7 +253,7 @@ export default function FeesPage() {
         <AppraisalBand.Kicker>Next step for landlords</AppraisalBand.Kicker>
         <AppraisalBand.Heading>Want exact numbers for your property?</AppraisalBand.Heading>
         <AppraisalBand.Body>
-          Ask for a free rental appraisal. We’ll visit the home, estimate its current Portland
+          Ask for a free rental appraisal. We’ll visit the home, estimate its current local
           market rent and outline which plan fits best.
         </AppraisalBand.Body>
         <AppraisalBand.Action href="/appraisal/">See how the appraisal works →</AppraisalBand.Action>

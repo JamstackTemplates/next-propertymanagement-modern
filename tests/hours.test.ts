@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, summarizeHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
-const atPortland = (isoUtc: string) => openingLabel(business.hours, 'America/Los_Angeles', new Date(isoUtc));
+const schedule = parseOpeningHours('Mo-Fr 09:00–17:30; Sa 10:00–13:00');
+const atPortland = (isoUtc: string) => openingLabel(schedule, 'America/Los_Angeles', new Date(isoUtc));
 
-test('Alder Key office hours: Mon-Fri 09:00-17:30, Sat 10:00-13:00, Sun closed', () => {
-  assert.doesNotThrow(() => validateHours(business.hours));
+test('Office hours: Mon-Fri 09:00-17:30, Sat 10:00-13:00, Sun closed', () => {
+  assert.doesNotThrow(() => validateHours(schedule));
+  assert.equal(summarizeHours(schedule), 'Mon–Fri 09:00–17:30 · Sat 10:00–13:00 · Sun closed');
   // Tuesday in PST (UTC-8): 2026-11-17 08:59 local = 16:59Z, 09:00 local = 17:00Z, 17:30 local = 2026-11-18T01:30Z
   assert.equal(atPortland('2026-11-17T16:59:00Z'), 'Closed · opens today at 09:00');
   assert.equal(atPortland('2026-11-17T17:00:00Z'), 'Open now · until 17:30');
@@ -44,11 +45,12 @@ test('US DST transitions in America/Los_Angeles preserve local office hours', ()
 });
 
 test('missing/invalid zones stay neutral and invalid/overnight intervals name the weekday', () => {
-  assert.equal(openingLabel(business.hours, '', new Date('2026-11-17T17:00:00Z')), 'See opening hours');
-  assert.equal(openingLabel(business.hours, 'Mars/Base', new Date('2026-11-17T17:00:00Z')), 'See opening hours');
+  assert.equal(openingLabel(schedule, '', new Date('2026-11-17T17:00:00Z')), 'See opening hours');
+  assert.equal(openingLabel(schedule, 'Mars/Base', new Date('2026-11-17T17:00:00Z')), 'See opening hours');
+  assert.equal(openingLabel(parseOpeningHours(''), 'Australia/Brisbane'), 'See opening hours');
   assert.equal(openingLabel(DAYS.map(day => ({ day })), 'America/Los_Angeles'), 'Closed · see opening hours');
 
-  const sample: OpeningHours[] = [...business.hours];
+  const sample: OpeningHours[] = [...schedule];
   for (const opens of ['24:00', '9:00', '18:00']) {
     assert.throws(() => validateHours(sample.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))), /Tuesday/);
   }

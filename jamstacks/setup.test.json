@@ -1,0 +1,31 @@
+{
+  "domain": "cedrefinch.example",
+  "values": {
+    "name": "Cèdre & Finch Property Management",
+    "timeZone": "Australia/Brisbane",
+    "description": "Rental property management across Greater Brisbane. See how we market your home, coordinate repairs and keep you informed. Ask for a rental appraisal.",
+    "headline": "A calmer way to let a home",
+    "introduction": "We handle advertising, inspections, rent and repairs. You get a dedicated manager and a clear record of what happens next.",
+    "email": "hello@cedrefinch.example",
+    "phone": "(07) 5550 0126",
+    "maintenanceEmail": "repairs@cedrefinch.example",
+    "emergencyPhone": "(07) 5550 0127",
+    "serviceArea": "Greater Brisbane",
+    "address": {
+      "streetAddress": "Suite 12, 42 Albert Street",
+      "addressLocality": "Brisbane",
+      "addressRegion": "QLD",
+      "postalCode": "4000",
+      "addressCountry": "AU"
+    },
+    "hours": {
+      "monday": "08:00–16:30",
+      "tuesday": "08:00–16:30",
+      "wednesday": "10:00–18:00",
+      "thursday": "08:00–16:30",
+      "friday": "08:00–14:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

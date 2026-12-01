@@ -28,7 +28,7 @@ export const plans: readonly ManagementPlan[] = [
     headlineFee: 'leasing-fee',
     headlineContext: 'of first month’s rent, once',
     includes: [
-      'Pricing advice from recent Portland comparable lets',
+      'Pricing advice from recent comparable lets',
       'Daylight listing photos and a measured floor plan',
       'Listing syndication and booked showings six days a week',
       'Written fair-housing screening applied equally to every applicant',

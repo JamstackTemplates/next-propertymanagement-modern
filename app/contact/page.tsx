@@ -3,10 +3,11 @@ import { AlderLeafMotif } from '../../components/art';
 import { CopyEmail } from '../../components/copy-email';
 import { GoogleMap } from '../../components/google-map';
 import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
+import { OfficeHours } from '../../components/office-hours';
 import { OpenBadge } from '../../components/open-badge';
 import { SiteLink } from '../../components/site-link';
 import { RailEdge, RiverMapDecor } from '../../components/decor';
-import { business, telHref } from '../../content/business';
+import { business, showSampleDirectory, telHref, tenantContactFallback } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 import { site } from '../../lib/site';
 
@@ -17,17 +18,18 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const { address, hours, maintenanceEmail, emergencyPhone, phone } = business;
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
 
   return (
     <>
       {/* Felt directory-board header */}
       <header className="bg-felt-board relative overflow-hidden py-10 md:py-14">
-        <RiverMapDecor />
+        {showSampleDirectory && <RiverMapDecor />}
         <div className="wrap relative">
           <div className="border-[1.5px] border-line/50 bg-felt/70 p-6 sm:p-8">
             <p className="font-mono text-xs tracking-[0.2em] text-felt-muted uppercase">
-              ALDER KEY · {business.address.suite.toUpperCase()} · L4
+              {site.name}
             </p>
             <h1 className="mt-3 text-[clamp(2.25rem,5.2vw,3.75rem)] font-bold text-felt-ink">
               {business.enquiries.title}
@@ -98,23 +100,21 @@ export default function ContactPage() {
               <h2 className="mt-2 font-display text-xl font-bold text-ink">
                 Tenants: this form isn’t for repairs
               </h2>
-              <p className="mt-2 text-sm text-muted">
-                For urgent or routine maintenance, email our repairs desk directly. For emergencies
-                (no heat below 55°F, active leaks, security locks), call our 24/7 line.
-              </p>
+              <p className="mt-2 text-sm text-muted">Use the repair contact for your situation.</p>
               <div className="mt-4 space-y-2 font-mono text-sm">
-                <p>
-                  Repairs:{' '}
-                  <a className="text-link font-bold" href={`mailto:${business.maintenanceEmail}`}>
-                    {business.maintenanceEmail}
-                  </a>
-                </p>
-                <p>
-                  24/7 emergency:{' '}
-                  <a className="text-link font-bold" href={telHref(business.emergencyPhone)}>
-                    {business.emergencyPhone}
-                  </a>
-                </p>
+                {maintenanceEmail && (
+                  <p>
+                    Repairs:{' '}
+                    <a className="text-link font-bold wrap-anywhere" href={`mailto:${maintenanceEmail}`}>{maintenanceEmail}</a>
+                  </p>
+                )}
+                {emergencyPhone && (
+                  <p>
+                    24/7 emergency:{' '}
+                    <a className="text-link font-bold" href={telHref(emergencyPhone)}>{emergencyPhone}</a>
+                  </p>
+                )}
+                {(!maintenanceEmail || !emergencyPhone) && <p>{tenantContactFallback}</p>}
               </div>
               <div className="mt-4">
                 <SiteLink href="/tenants/" className="text-link font-mono text-xs font-semibold uppercase">
@@ -134,43 +134,36 @@ export default function ContactPage() {
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 <CopyEmail email={business.email} />
               </div>
-              <p className="mt-4 font-mono text-sm text-ink">
-                Office phone:{' '}
-                <a className="text-link font-semibold" href={telHref(business.phone)}>
-                  {business.phone}
-                </a>
-              </p>
+              {phone && (
+                <p className="mt-4 font-mono text-sm text-ink">
+                  Office phone:{' '}
+                  <a className="text-link font-semibold" href={telHref(business.phone)}>
+                    {business.phone}
+                  </a>
+                </p>
+              )}
             </div>
 
-            {/* Address, Hours & Map */}
-            <div className="border-[1.5px] border-ink bg-surface p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="kicker">Portland office</p>
-                <OpenBadge hours={business.hours} />
-              </div>
-              <p className="mt-3 font-mono text-sm font-bold text-ink">
-                {business.address.formatted}
-              </p>
-              <p className="mt-1.5 text-sm text-muted">{business.address.landmarkNote}</p>
-
-              <dl className="mt-4 divide-y divide-line font-mono text-xs">
-                {business.hours.map(row => (
-                  <div key={row.day} className="flex justify-between py-1.5">
-                    <dt className="text-muted">{row.day}</dt>
-                    <dd className="font-semibold text-ink">
-                      {row.opens && row.closes ? `${row.opens}–${row.closes}` : 'Closed'}
-                    </dd>
+            {(address || hours.length > 0) && (
+              <div className="border-[1.5px] border-ink bg-surface p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="kicker">{address ? `${address.city} office` : 'Office hours'}</p>
+                  <OpenBadge hours={hours} />
+                </div>
+                {address && (
+                  <p className="mt-3 font-mono text-sm font-bold text-ink wrap-anywhere">
+                    {address.street}<br />{address.postalLocality}
+                  </p>
+                )}
+                {address?.landmarkNote && <p className="mt-1.5 text-sm text-muted">{address.landmarkNote}</p>}
+                <OfficeHours className="mt-4 text-xs" />
+                {address && (
+                  <div className="mt-5 border border-line">
+                    <GoogleMap address={address.formatted} title={`Map showing ${site.name} at ${address.formatted}`} />
                   </div>
-                ))}
-              </dl>
-
-              <div className="mt-5 border border-line">
-                <GoogleMap
-                  address={business.address.formatted}
-                  title={`Map showing ${business.name} at ${business.address.formatted}`}
-                />
+                )}
               </div>
-            </div>
+            )}
           </aside>
         </div>
       </div>

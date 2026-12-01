@@ -30,15 +30,17 @@ const VALID_ICONS = new Set<IconId>([
 ]);
 
 export function validateBusiness(b: Business): void {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'maintenanceEmail', 'phone', 'emergencyPhone', 'equalHousingStatement', 'sampleNote'] as const) {
-    if (!b[key]?.trim()) throw new Error(`business.${key}: required`);
-  }
+  if (!b.introduction.trim()) throw new Error('business.introduction: required');
   if (!EMAIL_RE.test(b.email)) throw new Error(`business.email (${b.email}): valid public email required`);
-  if (!EMAIL_RE.test(b.maintenanceEmail)) throw new Error(`business.maintenanceEmail (${b.maintenanceEmail}): valid email required`);
-  for (const key of ['suite', 'street', 'city', 'region', 'postcode', 'landmarkNote', 'formatted'] as const) {
-    if (!b.address[key]?.trim()) throw new Error(`business.address.${key}: required`);
+  if (b.maintenanceEmail && !EMAIL_RE.test(b.maintenanceEmail)) {
+    throw new Error(`business.maintenanceEmail (${b.maintenanceEmail}): valid email required`);
   }
-  validateHours(b.hours);
+  if (b.address) {
+    for (const key of ['street', 'city', 'country', 'formatted'] as const) {
+      if (!b.address[key]?.trim()) throw new Error(`business.address.${key}: required`);
+    }
+  }
+  if (b.hours.length) validateHours(b.hours);
   if (!b.enquiries.title.trim()) throw new Error('business.enquiries.title: required');
   if (!b.enquiries.introduction.trim()) throw new Error('business.enquiries.introduction: required');
   if (!b.enquiries.usefulToInclude.length) throw new Error('business.enquiries.usefulToInclude: at least one suggestion required');

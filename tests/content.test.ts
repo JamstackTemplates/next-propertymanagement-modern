@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { business, headline, serviceArea, showSampleDirectory } from '../content/business.ts';
 import {
   computeExampleStatement,
   estimatePlanFees,
@@ -12,6 +12,7 @@ import { leasingSteps } from '../content/leasing-steps.ts';
 import { maintenanceTiers } from '../content/maintenance.ts';
 import { neighbourhoods } from '../content/neighbourhoods.ts';
 import { plans } from '../content/plans.ts';
+import { site } from '../lib/site.ts';
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 import {
   validateBusiness,
@@ -24,6 +25,7 @@ import {
 
 test('all typed content collections pass validation', () => {
   assert.doesNotThrow(() => validateBusiness(business));
+  assert.ok(headline.trim());
   assert.doesNotThrow(() => validatePlans(plans, fees));
   assert.doesNotThrow(() => validateFees(fees, plans));
   assert.doesNotThrow(() => validateLeasingSteps(leasingSteps, plans));
@@ -149,7 +151,7 @@ test('wording requirements hold in business and maintenance data', () => {
   assert.match(business.equalHousingStatement, /Equal Housing Opportunity/i);
   const emergency = maintenanceTiers.find(t => t.id === 'emergency');
   assert.ok(emergency?.firstStep, 'emergency tier must include a gas/fire safety firstStep');
-  assert.match(emergency.firstStep, /911/);
+  assert.match(emergency.firstStep, /local emergency services/i);
   assert.match(emergency.firstStep, /gas utility/i);
   for (const tier of maintenanceTiers) {
     assert.match(tier.responseAim, /aim/i, `${tier.id}: response time must be worded as an aim`);
@@ -159,12 +161,14 @@ test('wording requirements hold in business and maintenance data', () => {
 test('RealEstateAgent structured data derives from content and escapes closing script tags', () => {
   const schema = businessStructuredData();
   assert.equal(schema['@type'], 'RealEstateAgent');
-  assert.equal(schema.name, business.name);
+  assert.equal(schema.name, site.name);
+  assert.equal(schema.description, site.description || business.introduction);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
-  assert.equal(schema.address.addressLocality, 'Portland');
-  assert.equal(schema.areaServed.length, neighbourhoods.length);
-  assert.equal(schema.openingHoursSpecification.length, 6); // Mon-Sat open, Sun closed
+  assert.equal(schema.telephone, business.phone || undefined);
+  assert.equal(schema.address?.addressLocality, business.address?.city);
+  assert.equal(schema.address?.addressCountry, business.address?.country);
+  assert.equal(schema.areaServed?.length ?? 0, serviceArea ? (showSampleDirectory ? neighbourhoods.length : 1) : 0);
+  assert.equal(schema.openingHoursSpecification?.length ?? 0, business.hours.filter(row => row.opens).length);
 
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(value);

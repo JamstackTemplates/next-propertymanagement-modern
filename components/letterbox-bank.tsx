@@ -1,3 +1,4 @@
+import { site } from '../lib/site';
 import { formatDoorHeadline } from '../content/fees';
 import { plans } from '../content/plans';
 import { AlderLeafMotif } from './art';
@@ -21,8 +22,8 @@ export function LetterboxBank({
     <div className="border-[1.5px] border-ink bg-felt p-2 sm:p-3">
       {/* Top stamped aluminium rail */}
       <div className="bg-aluminium mb-2 flex items-center justify-between border border-ink px-4 py-2 sm:mb-3">
-        <span className="font-mono text-xs font-bold tracking-[0.2em] text-ink uppercase">
-          ALDER KEY · RESIDENTS &amp; OWNERS
+        <span className="font-mono text-xs font-bold tracking-[0.2em] text-ink uppercase wrap-anywhere">
+          {site.name} · RESIDENTS &amp; OWNERS
         </span>
         <span className="font-mono text-[0.72rem] text-muted">
           BOXES 101–{showPortfolioBoxes ? '105' : '103'}
@@ -147,7 +148,7 @@ export function LetterboxBank({
                 <div className="my-4 h-1.5 w-full border border-line bg-felt/60" aria-hidden="true" />
                 <p className="text-sm text-muted">
                   {box === '104'
-                    ? 'Ten or more units across Portland? Ask about custom portfolio pricing.'
+                    ? 'Ten or more units in the same area? Ask about custom portfolio pricing.'
                     : 'Mixed residential walk-ups or family-held buildings? Write to our team.'}
                 </p>
                 <div className="mt-4 border-t border-line pt-3">

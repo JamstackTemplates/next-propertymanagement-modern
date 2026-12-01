@@ -6,23 +6,23 @@ import { OwnerStatementCard } from '../components/owner-statement';
 import { CropMarks, DoorSwingDecor, HeroBlueprintDecor, RailEdge, RiverMapDecor, SlabEdge, TearEdge, TractorFeed } from '../components/decor';
 import { AppraisalBand, SectionHeader } from '../components/sections';
 import { SiteLink } from '../components/site-link';
-import { business, telHref } from '../content/business';
+import { business, headline, introduction, serviceArea, showSampleDirectory, telHref } from '../content/business';
 import { getHeadlineManagementPercent } from '../content/fees';
 import { leasingSteps } from '../content/leasing-steps';
 import { neighbourhoods } from '../content/neighbourhoods';
 import { absoluteUrl } from '../lib/paths';
+import { site } from '../lib/site';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
 const headlinePct = getHeadlineManagementPercent();
 
 export const metadata: Metadata = {
-  title: `${business.name} — Portland Residential Property Management`,
-  description: `Alder Key manages and leases rental homes across Portland for a clear ${headlinePct}% of collected rent. See every fee, request a free rental appraisal, or report a repair.`,
   alternates: { canonical: absoluteUrl('/') },
 };
 
 export default function HomePage() {
   const schema = businessStructuredData();
+  const { address, emergencyPhone } = business;
 
   return (
     <>
@@ -41,15 +41,12 @@ export default function HomePage() {
 
         <div className="wrap relative grid items-center gap-8 pt-5 pb-14 lg:grid-cols-12 lg:pt-14 lg:pb-20">
           <div className="relative z-10 -mt-9 bg-bg/95 pt-3 lg:col-span-6 lg:mt-0 lg:bg-transparent lg:pt-0">
-            <p className="kicker">Portland, Oregon · Residential Management</p>
-            <h1 className="mt-2.5 text-[clamp(2.35rem,5.8vw,4.5rem)] font-bold tracking-tight text-ink">
-              Your rental, properly kept.
+            <p className="kicker">{serviceArea && `${serviceArea} · `}Residential Management</p>
+            <h1 className="mt-2.5 text-[clamp(2.35rem,5.8vw,4.5rem)] font-bold tracking-tight text-ink wrap-anywhere">
+              {headline}
             </h1>
             <p className="mt-4 max-w-xl text-base text-muted sm:text-lg">
-              We find the right tenant, collect the rent, fix what breaks and send you a plain
-              statement every month — for{' '}
-              <strong className="font-mono font-bold text-ink">{headlinePct}%</strong> of the rent
-              we actually collect.
+              {introduction}
             </p>
 
             {/* Mono headline fee plate */}
@@ -82,12 +79,14 @@ export default function HomePage() {
             </div>
 
             {/* Address chip */}
-            <p className="mt-6 inline-flex items-center gap-2 border border-line bg-surface/80 px-3 py-1.5 font-mono text-xs text-muted">
-              <span className="h-2 w-2 rounded-full bg-leaf" aria-hidden="true" />
-              <span>
-                {business.address.suite}, {business.address.street} · {business.address.city}, {business.address.region}
-              </span>
-            </p>
+            {address && (
+              <p className="mt-6 inline-flex items-center gap-2 wrap-anywhere border border-line bg-surface/80 px-3 py-1.5 font-mono text-xs text-muted">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-leaf" aria-hidden="true" />
+                <span>
+                  {address.street} · {address.locality}
+                </span>
+              </p>
+            )}
           </div>
 
           {/* Desktop rendering bleeding off the right edge: blueprint dissolving into the building */}
@@ -121,7 +120,7 @@ export default function HomePage() {
                 I own a rental
               </h3>
               <p className="mt-3 text-base text-white/90">
-                Whether you are renting out your first Portland bungalow or handing over a six-unit
+                Whether you are renting out your first rental home or handing over a six-unit
                 walk-up, every fee is printed before you sign.
               </p>
               <ul className="mt-6 space-y-2.5 border-t border-white/25 pt-5 font-mono text-sm">
@@ -135,11 +134,13 @@ export default function HomePage() {
                     <span>02</span> <span>Request a free rental appraisal →</span>
                   </SiteLink>
                 </li>
-                <li>
-                  <a href="#neighbourhoods" className="inline-flex items-center gap-2 text-white underline hover:text-glow">
-                    <span>03</span> <span>Check neighbourhood availability →</span>
-                  </a>
-                </li>
+                {serviceArea && (
+                  <li>
+                    <a href="#neighbourhoods" className="inline-flex items-center gap-2 text-white underline hover:text-glow">
+                      <span>03</span> <span>Check neighbourhood availability →</span>
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           </div>
@@ -158,11 +159,11 @@ export default function HomePage() {
                 DOOR B · TENANTS OF MANAGED HOMES
               </p>
               <h3 className="mt-2 text-3xl font-bold text-felt-ink sm:text-4xl">
-                I rent from Alder Key
+                I rent from {site.name}
               </h3>
               <p className="mt-3 text-base text-felt-muted">
                 Something leaking, cold or broken? Skip the sales form and go straight to our
-                maintenance desk or 24/7 emergency line.
+                repair guidance for residents.
               </p>
               <ul className="mt-6 space-y-2.5 border-t border-line/40 pt-5 font-mono text-sm">
                 <li>
@@ -170,11 +171,13 @@ export default function HomePage() {
                     <span className="text-felt-leaf">01</span> <span>Report a repair &amp; see response aims →</span>
                   </SiteLink>
                 </li>
-                <li>
-                  <a href={telHref(business.emergencyPhone)} className="inline-flex items-center gap-2 text-glow underline hover:text-felt-ink">
-                    <span className="text-felt-leaf">02</span> <span>24/7 emergency line: {business.emergencyPhone}</span>
-                  </a>
-                </li>
+                {emergencyPhone && (
+                  <li>
+                    <a href={telHref(business.emergencyPhone)} className="inline-flex items-center gap-2 text-glow underline hover:text-felt-ink">
+                      <span className="text-felt-leaf">02</span> <span>24/7 emergency line: {business.emergencyPhone}</span>
+                    </a>
+                  </li>
+                )}
                 <li>
                   <SiteLink href="/tenants/#moving-out" className="inline-flex items-center gap-2 text-felt-ink underline hover:text-glow">
                     <span className="text-felt-leaf">03</span> <span>Moving-out checklist &amp; deposit guide →</span>
@@ -202,7 +205,7 @@ export default function HomePage() {
             }
           />
           <p className="mt-3 max-w-2xl text-muted">
-            Three straightforward plans for Portland landlords. Open any letterbox door to inspect
+            Three straightforward plans for landlords. Open any letterbox door to inspect
             what is included. Your written management agreement sets the final fee terms.
           </p>
 
@@ -273,66 +276,74 @@ export default function HomePage() {
       <RailEdge />
 
       {/* 5. WHERE WE MANAGE — Felt directory board over a faint map of the Willamette and its bridges */}
-      <section
-        id="neighbourhoods"
-        aria-labelledby="neighbourhoods-heading"
-        className="bg-felt-board relative overflow-hidden pt-14 pb-20 md:pt-20 md:pb-24"
-      >
-        <RiverMapDecor />
-        <div className="wrap relative">
-          <div className="border-[1.5px] border-line/50 bg-felt/70 p-6 sm:p-10">
-            <SectionHeader
-              id="neighbourhoods-heading"
-              kicker="L4 · Portland directory"
-              title="Where we manage"
-              light
-              action={
-                <div className="flex flex-wrap gap-4 font-mono text-xs text-felt-muted">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-felt-leaf" aria-hidden="true" />
-                    Taking new homes
-                  </span>
-                  <span className="inline-flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-glow" aria-hidden="true" />
-                    Waitlist
-                  </span>
-                </div>
-              }
-            />
-
-            <ul className="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2">
-              {neighbourhoods.map(area => {
-                const isOpen = area.intake === 'open';
-                return (
-                  <li
-                    key={area.id}
-                    className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line/35 pb-3 font-mono"
-                  >
-                    <div>
-                      <span className="text-base font-bold tracking-wide text-felt-ink uppercase">
-                        {area.name}
-                      </span>
-                      <span className="ml-2 text-xs text-felt-muted">{area.quadrant}</span>
-                      <p className="mt-0.5 font-sans text-xs text-felt-muted">
-                        {area.homeTypes.join(' · ')}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-2 text-xs tracking-wider uppercase">
-                      <span
-                        className={`h-2.5 w-2.5 rounded-full ${isOpen ? 'bg-felt-leaf' : 'bg-glow'}`}
-                        aria-hidden="true"
-                      />
-                      <span className={isOpen ? 'text-felt-leaf' : 'text-glow'}>
-                        {isOpen ? 'Taking new homes' : 'Waitlist'}
-                      </span>
+      {serviceArea && (
+        <section
+          id="neighbourhoods"
+          aria-labelledby="neighbourhoods-heading"
+          className="bg-felt-board relative overflow-hidden pt-14 pb-20 md:pt-20 md:pb-24"
+        >
+          {showSampleDirectory && <RiverMapDecor />}
+          <div className="wrap relative">
+            <div className="border-[1.5px] border-line/50 bg-felt/70 p-6 sm:p-10">
+              <SectionHeader
+                id="neighbourhoods-heading"
+                kicker="L4 · Service area"
+                title="Where we manage"
+                light
+                action={showSampleDirectory && (
+                  <div className="flex flex-wrap gap-4 font-mono text-xs text-felt-muted">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="h-2.5 w-2.5 rounded-full bg-felt-leaf" aria-hidden="true" />
+                      Taking new homes
                     </span>
-                  </li>
-                );
-              })}
-            </ul>
+                    <span className="inline-flex items-center gap-2">
+                      <span className="h-2.5 w-2.5 rounded-full bg-glow" aria-hidden="true" />
+                      Waitlist
+                    </span>
+                  </div>
+                )}
+              />
+
+              {showSampleDirectory ? (
+                <ul className="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2">
+                  {neighbourhoods.map(area => {
+                    const isOpen = area.intake === 'open';
+                    return (
+                      <li
+                        key={area.id}
+                        className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line/35 pb-3 font-mono"
+                      >
+                        <div>
+                          <span className="text-base font-bold tracking-wide text-felt-ink uppercase">
+                            {area.name}
+                          </span>
+                          <span className="ml-2 text-xs text-felt-muted">{area.quadrant}</span>
+                          <p className="mt-0.5 font-sans text-xs text-felt-muted">
+                            {area.homeTypes.join(' · ')}
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center gap-2 text-xs tracking-wider uppercase">
+                          <span
+                            className={`h-2.5 w-2.5 rounded-full ${isOpen ? 'bg-felt-leaf' : 'bg-glow'}`}
+                            aria-hidden="true"
+                          />
+                          <span className={isOpen ? 'text-felt-leaf' : 'text-glow'}>
+                            {isOpen ? 'Taking new homes' : 'Waitlist'}
+                          </span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="mt-4 text-felt-ink">
+                  {serviceArea}. <SiteLink href="/contact/" className="underline hover:text-glow">Ask about your property</SiteLink>.
+                </p>
+              )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 6. WHAT LANDS IN YOUR INBOX — Surface paper band with tilted example owner statement */}
       <section aria-labelledby="statement-heading" className="relative bg-surface py-14 md:py-20">
@@ -387,10 +398,10 @@ export default function HomePage() {
 
       {/* 7. APPRAISAL CTA — Full-bleed rust band with overlapping AppraisalSheetArt */}
       <AppraisalBand>
-        <AppraisalBand.Kicker>Free Portland rental appraisal</AppraisalBand.Kicker>
+        <AppraisalBand.Kicker>Free rental appraisal</AppraisalBand.Kicker>
         <AppraisalBand.Heading>Find out what your home should rent for</AppraisalBand.Heading>
         <AppraisalBand.Body>
-          We walk through the property, pull recent Portland comparable lets and send you a written
+          We walk through the property, pull recent comparable lets and send you a written
           market rent estimate — with no obligation to sign.
         </AppraisalBand.Body>
         <AppraisalBand.Action href="/appraisal/">Request a rental appraisal →</AppraisalBand.Action>

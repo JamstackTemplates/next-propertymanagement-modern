@@ -27,7 +27,7 @@ export const maintenanceTiers: readonly MaintenanceTier[] = [
     order: 1,
     label: 'Emergency',
     examples: [
-      'No heat when indoor temperature drops below 55°F',
+      'Loss of heating in cold conditions',
       'Active water leak you cannot stop at the shut-off valve',
       'Sewage backup',
       'No power to the whole home (after checking with your utility)',
@@ -36,7 +36,7 @@ export const maintenanceTiers: readonly MaintenanceTier[] = [
     howToReport: 'call-emergency-line',
     responseAim: 'We aim to call you back within one hour, day or night.',
     firstStep:
-      'Smell gas or see fire? Leave the home immediately and call 911 or the gas utility’s emergency line first, then call our 24/7 line once you are safe.',
+      'Smell gas or see fire? Leave the home immediately and contact local emergency services or the gas utility’s emergency line.',
     icon: 'radiator',
   },
   {

@@ -36,7 +36,7 @@ export const leasingSteps: readonly LeasingStep[] = [
     id: 'price-it',
     order: 1,
     title: 'Price it',
-    detail: 'Rent recommendation from recent comparable lets in your Portland neighbourhood.',
+    detail: 'Rent recommendation from recent comparable lets in your neighbourhood.',
     plans: ['lease-up', 'full-management', 'small-building'],
     icon: 'tape-measure',
   },

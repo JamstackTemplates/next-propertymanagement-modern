@@ -176,7 +176,7 @@ export function PageHeadPlanArt({ code = 'PLAN · L2' }: { code?: string }) {
       <line x1="232" y1="2" x2="232" y2="10" stroke="var(--ink-muted)" strokeWidth="0.75" />
       <text x="18" y="34" fill="var(--ink-muted)" fontSize="9" fontFamily="var(--font-mono)">{code}</text>
       <text x="104" y="42" fill="var(--ink-muted)" fontSize="8.5" fontFamily="var(--font-mono)">16&apos;-0&quot;</text>
-      <text x="104" y="92" fill="var(--ink-muted)" fontSize="8.5" fontFamily="var(--font-mono)">SW ALDER</text>
+      <text x="104" y="92" fill="var(--ink-muted)" fontSize="8.5" fontFamily="var(--font-mono)">STREET</text>
     </svg>
   );
 }

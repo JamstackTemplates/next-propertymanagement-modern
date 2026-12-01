@@ -1,4 +1,6 @@
 import { DarkModeToggle } from 'jamstacks';
+import { business } from '../content/business';
+import { site } from '../lib/site';
 import { AlderKeyMark } from './art';
 import { SiteLink } from './site-link';
 
@@ -10,22 +12,23 @@ const NAV_LINKS = [
 ] as const;
 
 export function SiteHeader() {
+  const name = site.name.replace(/\s+Property Management$/i, '');
   return (
     <header className="bg-aluminium sticky top-0 z-40 border-b-[1.5px] border-ink">
       <div className="wrap flex min-h-18 items-center justify-between gap-3 py-2">
-        <SiteLink href="/" className="group flex items-center gap-3 no-underline">
+        <SiteLink href="/" aria-label={site.name} className="group flex min-w-0 items-center gap-3 no-underline">
           <AlderKeyMark className="h-9 w-9 shrink-0" />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-base font-bold tracking-tight text-ink sm:text-lg">
-              Alder Key
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="font-display truncate text-base font-bold tracking-tight text-ink sm:text-lg">
+              {name}
             </span>
-            <span className="font-mono mt-0.5 text-[0.7rem] tracking-wider text-muted uppercase">
-              SW Alder St · Portland
+            <span className="font-mono mt-0.5 text-[0.7rem] truncate tracking-wider text-muted uppercase">
+              {business.address?.locality ?? 'Property management'}
             </span>
           </span>
         </SiteLink>
 
-        <nav aria-label="Primary" className="flex items-center gap-2 lg:gap-5">
+        <nav aria-label="Primary" className="flex shrink-0 items-center gap-2 lg:gap-5">
           {/* Desktop inline links */}
           <ul className="hidden items-center gap-2 lg:flex">
             {NAV_LINKS.map(item => (

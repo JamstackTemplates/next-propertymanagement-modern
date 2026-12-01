@@ -1,3 +1,4 @@
+import { site } from '../lib/site';
 import { computeExampleStatement, formatUsd } from '../content/fees';
 
 /**
@@ -24,7 +25,7 @@ export function OwnerStatementCard() {
 
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
         <div>
-          <p className="font-display text-lg font-bold">Alder Key Owner Statement</p>
+          <p className="font-display text-lg font-bold">{site.name} Owner Statement</p>
           <p className="font-mono text-xs text-muted">UNIT 2B · SE BUCKMAN · SAMPLE MONTH</p>
         </div>
         <span className="font-mono text-xs text-muted">PLAN: FULL MGMT</span>

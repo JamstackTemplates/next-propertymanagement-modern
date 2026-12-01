@@ -87,7 +87,7 @@ export function HeroBlueprintDecor() {
       </svg>
       <div className="wrap absolute inset-x-0 bottom-3 hidden lg:block">
         <div className="decor-dimension">
-          <span>SW Alder Street · 200&apos;-0&quot; frontage</span>
+          <span>Street elevation</span>
         </div>
       </div>
     </div>

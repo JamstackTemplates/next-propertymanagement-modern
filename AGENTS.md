@@ -17,8 +17,10 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds shared business details (office address, emails, phones, office hours,
-Equal Housing statement and Contact guidance). Structured domain collections live in:
+Jamstacks setup binds the company name, search description and IANA time zone in `site.config.json`.
+The headline, introduction, general and tenant contact channels, address, service area and schedule
+are bindable string literals in `content/business.ts`. Refresh the reviewed hashes after edits as
+described in `jamstacks/README.md`. Structured domain collections live in:
 - `content/plans.ts` (management plans and letterbox numbers)
 - `content/fees.ts` (itemised USD fee schedule, estimator maths and example statement — single source of truth for the headline percentage)
 - `content/leasing-steps.ts` (8 ordered leasing steps and plan coverage)
